@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapatillas MB - Elegancia y Estilo</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Paleta de colores */
+        :root {
+            --negro: #000000;
+            --blanco: #ffffff;
+            --dorado: #D4AF37;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--negro);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: brillo 3s infinite alternate;
+        }
+        
+        @keyframes brillo {
+            0% { text-shadow: 0 0 5px var(--dorado); }
+            100% { text-shadow: 0 0 20px var(--dorado), 0 0 30px var(--dorado); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--dorado);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--dorado);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--blanco);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideInFromTop 1s ease-out;
+        }
+        
+        @keyframes slideInFromTop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--blanco);
+            animation: slideInFromBottom 1s ease-out;
+        }
+        
+        @keyframes slideInFromBottom {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--dorado);
+            color: var(--negro);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--blanco);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Productos */
+        .productos {
+            padding: 80px 0;
+            background-color: var(--negro);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--blanco);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--dorado);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .producto-card {
+            background-color: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+        }
+        
+        .producto-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .producto-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .producto-card:hover .producto-img img {
+            transform: scale(1.1);
+        }
+        
+        .producto-info {
+            padding: 20px;
+        }
+        
+        .producto-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--blanco);
+        }
+        
+        .producto-info p {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .precio {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--dorado);
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #111;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dorado);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--dorado);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #aaa;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--dorado);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #222;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--dorado);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .productos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Zapatillas MB</div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h1>Elegancia en Cada Paso</h1>
+            <p>Descubre nuestra exclusiva colección de zapatillas que combinan estilo, comodidad y sofisticación.</p>
+            <a href="#productos" class="btn">Ver Colección</a>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="productos" id="productos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Colección</h2>
+            </div>
+            <div class="productos-grid">
+                <!-- Producto 1 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Elegante 1">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Elegante Dorada</h3>
+                        <p>Diseño premium con detalles en dorado</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Deportiva">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Deportiva Elite</h3>
+                        <p>Comodidad y estilo para tu día a día</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Casual">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Casual Premium</h3>
+                        <p>Perfecta para ocasiones informales</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Running">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Running Pro</h3>
+                        <p>Máximo rendimiento para corredores</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 5 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1605034313761-73ea4a0cfbf3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Urbana">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Urbana Style</h3>
+                        <p>Estilo urbano con toque elegante</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 6 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Clásica">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Clásica Negra</h3>
+                        <p>Elegancia atemporal en color negro</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 7 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla De Lujo">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla De Lujo Exclusiva</h3>
+                        <p>Edición limitada con materiales premium</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 8 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Minimalista">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Minimalista</h3>
+                        <p>Diseño limpio y sofisticado</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 9 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1605034313761-73ea4a0cfbf3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Sport">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Sport Comfort</h3>
+                        <p>Máxima comodidad para actividades deportivas</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 10 -->
+                <div class="producto-card">
+                    <div class="producto-img">
+                        <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Zapatilla Elegante 2">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zapatilla Elegante Premium</h3>
+                        <p>Combinación perfecta de estilo y confort</p>
+                        <div class="precio">$100,000 COP</div>
+                        <a href="#" class="btn">Comprar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Zapatillas MB</h3>
+                    <p>Tu destino para zapatillas elegantes y de alta calidad. Combinamos estilo, comodidad y sofisticación en cada diseño.</p>
+                    <div class="social-icons">
+                        <a href="#"><i>FB</i></a>
+                        <a href="#"><i>IG</i></a>
+                        <a href="#"><i>TW</i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <p><strong>Email:</strong> zapatillas.3.477@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3147264970</p>
+                    <p><strong>Horario:</strong> Lunes a Viernes 9:00 - 18:00</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Zapatillas MB. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animación adicional para las tarjetas al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.producto-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
